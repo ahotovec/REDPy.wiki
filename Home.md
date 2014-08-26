@@ -9,6 +9,7 @@
 * Multiple station handling
 * Benchmark tests
 * Option to initially populate with nearby cataloged events (would also need to know to not count these twice)
+* Publish! (SRL or JStatSoft)
 
 ### In progress (not fully implemented)
 * Removing outright bad triggers (e.g., spikes, calibration pulses), set aside borderline cases: kurtosis complete in time and frequency domains, lots of bad triggers still getting through
