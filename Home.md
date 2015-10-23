@@ -1,5 +1,6 @@
 ### To-do List (in no particular order):
-* Build the wiki
+* Build the wiki / document
+* Test (incorporate?) peak matching for faster initial correlation
 * Dealing with 'leftovers' in the clustering
 * Visualization/plotting, interactive is a plus (waveforms, timeline of events, etc.)
 * Handling of extremely large families (cross-correlation in parallel, smarter clustering?? use stack? subfamilies?)
@@ -8,7 +9,7 @@
 * Clustering optimization (IncOPTICS? also cleaning up that code in general)
 * Multiple station handling
 * Benchmark tests
-* Option to initially populate with nearby cataloged events (would also need to know to not count these twice)
+* Option to initially populate with nearby previously cataloged events (would also need to know to not count these twice)
 * Publish! (SRL or JStatSoft)
 
 ### In progress (not fully implemented)
