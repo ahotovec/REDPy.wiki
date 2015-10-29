@@ -9,13 +9,13 @@
 * Publish! (SRL or JStatSoft)
 
 #### Initial setup
-* _**Option to designate where waveform data come from: IRIS or waveserver**_ - _in progress_
 * **Setup of configuration via config file (eventually make interactive?)**
 * Option to initially populate with nearby previously cataloged events (would also need to know to not count these twice)
 
 #### Triggering
 * Removing outright bad triggers (e.g., spikes, calibration pulses), set aside borderline cases: kurtosis complete in time and frequency domains, lots of bad triggers still getting through - _in progress_
 * Test (incorporate?) peak matching for faster initial correlation and alignment when trigger is late?
+* Error handling when encountering a gap in waveserver data; IRIS doesn't seem to complain when no data are returned? It may only be when the entire time requested is empty, not sure.
 
 #### Correlation
 * _**Correlation between cores (may help with preventing leftovers?)**_
@@ -40,3 +40,4 @@
 ### Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
 * Removed some hard coding in plotting, added padding
+* Option to designate where waveform data come from: IRIS or waveserver
