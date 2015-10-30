@@ -9,8 +9,8 @@
 * Publish! (SRL or JStatSoft)
 
 #### Initial setup
-* **Setup of configuration via config file (eventually make interactive?)**
 * Option to initially populate with nearby previously cataloged events (would also need to know to not count these twice)
+* Eventually make setup interactive, rather than config file?
 
 #### Triggering
 * Removing outright bad triggers (e.g., spikes, calibration pulses), set aside borderline cases: kurtosis complete in time and frequency domains, lots of bad triggers still getting through - _in progress_
@@ -41,3 +41,4 @@
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
 * Removed some hard coding in plotting, added padding
 * Option to designate where waveform data come from: IRIS or waveserver
+* Setup of configuration via config file
