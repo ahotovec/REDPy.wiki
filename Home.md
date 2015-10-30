@@ -3,7 +3,7 @@
 
 #### General
 * **Build out the wiki and document each script in detail**
-* _**Write control program that can be run as a cron job**_
+* _**Write control program that can be run as a cron job** - Alicia in progress_
 * Benchmark tests
 * Multiple station handling
 * Publish! (SRL or JStatSoft)
