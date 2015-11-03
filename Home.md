@@ -3,14 +3,14 @@
 
 #### General
 * **Build out the wiki and document each script in detail**
-* _**Write control program that can be run as a cron job** - Alicia in progress_
+* Have single.py grab data since previous trigger in case system crash misses a run?
 * Benchmark tests
 * Multiple station handling
 * Publish! (SRL or JStatSoft)
 
 #### Initial setup
 * Option to initially populate with nearby previously cataloged events (would also need to know to not count these twice)
-* Eventually make setup interactive, rather than config file?
+* Eventually make setup interactive, rather than config file? (or make building of config file interactive)
 
 #### Triggering
 * Removing outright bad triggers (e.g., spikes, calibration pulses), set aside borderline cases: kurtosis complete in time and frequency domains, lots of bad triggers still getting through - _in progress_
@@ -19,7 +19,7 @@
 
 #### Correlation
 * _**Correlation between cores (may help with preventing leftovers?)**_
-* _**Correlation of core with full cluster**_
+* _**Correlation of core with full cluster**_ - _Alicia in progress_
 * **Realign clusters to core**
 * Handling of extremely large families (cross-correlation in parallel, smarter clustering?? use stack? subfamilies? kernelized least squares hashing?)
 
@@ -42,3 +42,4 @@
 * Setup of configuration via config file
 * Orphan expiration
 * Store last ID and trigger time in header to pick up where last run left off
+* Write control program that can be run as a cron job
