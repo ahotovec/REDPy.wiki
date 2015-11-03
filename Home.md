@@ -15,7 +15,7 @@
 #### Triggering
 * Removing outright bad triggers (e.g., spikes, calibration pulses), set aside borderline cases: kurtosis complete in time and frequency domains, lots of bad triggers still getting through - _in progress_
 * Test (incorporate?) peak matching for faster initial correlation and alignment when trigger is late?
-* Error handling when encountering a gap in waveserver data; IRIS doesn't seem to complain when no data are returned? It may only be when the entire time requested is empty, not sure.
+* Error handling when encountering a gap or no data in waveserver/IRIS data so script completes instead of just choking
 
 #### Correlation
 * _**Correlation between cores (may help with preventing leftovers?)**_
@@ -24,8 +24,6 @@
 * Handling of extremely large families (cross-correlation in parallel, smarter clustering?? use stack? subfamilies? kernelized least squares hashing?)
 
 #### Tables
-* Orphan expiration - _in progress_
-* _**Store last ID and trigger time in header to pick up where last run left off**_
 * _Option for manual removal of clusters or correlated noise_
 
 #### OPTICS / Clustering
@@ -42,3 +40,5 @@
 * Removed some hard coding in plotting, added padding
 * Option to designate where waveform data come from: IRIS or waveserver
 * Setup of configuration via config file
+* Orphan expiration
+* Store last ID and trigger time in header to pick up where last run left off
