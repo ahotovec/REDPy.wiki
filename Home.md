@@ -1,46 +1,32 @@
-### To-do List:
-(**High priority** and/or _Should be easy_)
+## Overview
+REDPy (Repeating Earthquake Detector in Python) is a tool for automated detection and analysis of repeating earthquakes in continuous data. It works without any previous assumptions of what repeating seismicity looks like (that is, does not require a template event). Repeating earthquakes are clustered into "families" via the OPTICS ([Ordering Points To Identify the Clustering Structure](https://en.wikipedia.org/wiki/OPTICS_algorithm)) algorithm, with distance defined by cross-correlation. All data, including waveforms, are stored in an HDF5 table using [PyTables](http://www.pytables.org/).
 
-#### General
-* **Build out the wiki and document each script in detail**
-* Have single.py grab data since previous trigger in case system crash misses a run?
-* Benchmark tests
-* Multiple station handling
-* Publish! (SRL or JStatSoft)
+## Motivation
+Monitoring earthquakes is a challenge because signals from hundreds of seismograms record up to several hundred samples a second. Automatic event detection is required, yet important signals are too buried in noise and variable in character to identify with simple schemes. We aim to systematically mine the numerous events that are near-repetitions.
 
-#### Initial setup
-* Option to initially populate with nearby previously cataloged events (would also need to know to not count these twice)
-* Eventually make setup interactive, rather than config file? (or make building of config file interactive)
+If two or more earthquakes occur in the same location and the same source, they will have highly similar waveforms. These "repeating" earthquakes are a common occurrence in glacial, tectonic, and volcanic areas worldwide, and are a useful indicator of seismic activity. Repeating earthquakes can be used to track fluid movement (e.g., water, magma), slip on faults, volcanic activity, or subtle changes in structure, and therefore are a topic of active research in the seismological community. In practice, repeating earthquakes are occasionally noticed visually hours after they occur, but usually go undetected by routine seismic monitoring.
 
-#### Triggering
-* Removing outright bad triggers (e.g., spikes, calibration pulses), set aside borderline cases: kurtosis complete in time and frequency domains, lots of bad triggers still getting through - _in progress_
-* Test (incorporate?) peak matching for faster initial correlation and alignment when trigger is late?
-* Error handling when encountering a gap or no data in waveserver/IRIS data so script completes instead of just choking
-* Complains about updating id when no new events are found in the time chunk?
+We seek to develop an automated system for detecting and cataloging repeating earthquakes at any subset of seismic stations, which could be used in near real-time for monitoring or on archived data for research. 
 
-#### Correlation
-* _**Correlation between cores (may help with preventing leftovers?)**_
-* _**Correlation of core with full cluster**_ - _Alicia in progress_
-* **Realign clusters to core**
-* Handling of extremely large families (cross-correlation in parallel, smarter clustering?? use stack? subfamilies? kernelized least squares hashing?)
+## Installation
+REDPy currently has the following major package dependencies:  
+[numpy](http://www.numpy.org/) | [scipy](http://www.scipy.org/) | [matplotlib](http://www.matplotlib.org/) | [obspy](http://www.obspy.org/) | [pytables](http://www.pytables.org/)
 
-#### Tables
-* _Option for manual removal of clusters or correlated noise_
+All of these dependencies can be easily installed via [Anaconda](https://www.continuum.io/) on the command line:  
+`>> conda install -c obspy obspy`  
+`>> conda install pytables`
 
-#### OPTICS / Clustering
-* Clustering optimization (IncOPTICS? also cleaning up that code in general)
+## Usage
+Once dependencies are installed and REDPy is downloaded, REDPy can be run out of the box with the following commands to test if the code is working on your computer:  
+`>> python initialize.py`  
+`>> python backfill.py 2004-09-22 -e 2004-09-24`  
+`>> python makeplots.py`
 
-#### Plotting
-* **Cluster stacks and clearer waveform plots**
-* **Occurrence Timeline (family number vs. time, color by correlation to core or amplitude)**
-* Use timing to produce stacks on multiple stations from a single station run
-* Interactive plotting to further investigate a single cluster
+This will download two days of data during the beginning of the 2004 eruption of Mount St. Helens, where several repeating earthquakes are sure to be found. Typing `-h` after each script will bring up a help usage with options. The script `single.py` is a specialized version of `backfill.py` that can (_in theory_) be run as a cron job.
 
-### Recently Implemented
-* Support for different sampling rates (was originally hard-coded to 100 Hz)
-* Removed some hard coding in plotting, added padding
-* Option to designate where waveform data come from: IRIS or waveserver
-* Setup of configuration via config file
-* Orphan expiration
-* Store last ID and trigger time in header to pick up where last run left off
-* Write control program that can be run as a cron job
+REDPy is configured using a .cfg file. The default file is `settings.cfg`, but the `-c` flag can be used to specify a different .cfg file.
+
+## Development
+This code is still under major development and not ready for release.
+
+Please contact Alicia Hotovec-Ellis (University of Washington) to be notified on release of this package. Persons interested in collaborating to enhance the functionality of the code are also welcome to contact Alicia.
