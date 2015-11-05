@@ -16,6 +16,7 @@
 * Removing outright bad triggers (e.g., spikes, calibration pulses), set aside borderline cases: kurtosis complete in time and frequency domains, lots of bad triggers still getting through - _in progress_
 * Test (incorporate?) peak matching for faster initial correlation and alignment when trigger is late?
 * Error handling when encountering a gap or no data in waveserver/IRIS data so script completes instead of just choking
+* Complains about updating id when no new events are found in the time chunk?
 
 #### Correlation
 * _**Correlation between cores (may help with preventing leftovers?)**_
