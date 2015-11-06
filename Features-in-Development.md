@@ -3,6 +3,7 @@
 
 #### General
 * **Build out the wiki and document each script in detail** - _Alicia in progress_
+* Script to print catalog times by cluster to output file or stdout
 * Have single.py grab data since previous trigger in case system crash misses a run?
 * Benchmark tests
 * Multiple station handling
