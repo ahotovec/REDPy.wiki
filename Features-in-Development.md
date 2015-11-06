@@ -6,6 +6,7 @@
 * Script to print catalog times by cluster to output file or stdout
 * Have single.py grab data since previous trigger in case system crash misses a run?
 * Benchmark tests
+* Option to output error logs to file (for checking in on progress remotely)
 * Multiple station handling
 * Publish! (SRL or JStatSoft)
 
@@ -16,8 +17,6 @@
 #### Triggering
 * Removing outright bad triggers (e.g., spikes, calibration pulses), set aside borderline cases: kurtosis complete in time and frequency domains, lots of bad triggers still getting through - _in progress_
 * Test (incorporate?) peak matching for faster initial correlation and alignment when trigger is late?
-* Error handling when encountering a gap or no data in waveserver/IRIS data so script completes instead of just choking
-* Complains about updating id when no new events are found in the time chunk?
 
 #### Correlation - _Alicia in progress_
 * _**Correlation between cores (may help with preventing leftovers?)**_
@@ -36,6 +35,12 @@
 * **Occurrence Timeline (family number vs. time, color by correlation to core or amplitude)**
 * Use timing to produce stacks on multiple stations from a single station run
 * Interactive plotting to further investigate a single cluster
+
+# Known Bugs
+* `makeOrderedWaveformPlot()`: some lines look empty sometimes
+* `getData()`: Error handling when encountering a gap or no data in waveserver/IRIS so script completes instead of just choking
+* `backfill.py`: Complains about updating previd when no new events are found in the time chunk
+* `rtable.attrs.ptime` really should be an actual time rather than samples relative to start of next data chunk
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
