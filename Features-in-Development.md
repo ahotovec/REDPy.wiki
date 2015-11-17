@@ -36,6 +36,7 @@
 # Known Bugs
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes
 * `backfill.py`: Complains about updating previd when no new events are found in the time chunk
+* `alignAll()`: Still not always aligning events
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
