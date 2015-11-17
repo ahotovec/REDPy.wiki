@@ -2,26 +2,24 @@
 (**High priority** and/or _Should be easy_)
 
 #### General
-* **Build out the wiki and document each script in detail** - _Alicia in progress_
+* **Build out the wiki and document each script in detail** - _Alicia in progress (slowly)_
 * Script to print catalog times by cluster to output file or stdout
 * Have single.py grab data since previous trigger in case system crash misses a run?
 * Benchmark tests
 * Option to output error logs to file (for checking in on progress remotely)
+* Clean up print statements
 * Multiple station handling
 * Publish! (SRL or JStatSoft)
 
 #### Initial setup
-* Option to initially populate with nearby previously cataloged events (would also need to know to not count these twice)
+* Option to initially populate with nearby previously cataloged events (would also need to know to not count these twice) - _Alicia in progress_
 * Eventually make setup interactive, rather than config file? (or make building of config file interactive)
 
 #### Triggering
-* Removing outright bad triggers (e.g., spikes, calibration pulses), set aside borderline cases: kurtosis complete in time and frequency domains, lots of bad triggers still getting through - _in progress_
-* Test (incorporate?) peak matching for faster initial correlation and alignment when trigger is late?
+* Removing outright bad triggers (e.g., spikes, calibration pulses), set aside borderline cases: kurtosis complete in time and frequency domains, lots of bad triggers still getting through
+* Try peak matching for faster initial correlation and alignment when trigger is late?
 
-#### Correlation - _Alicia in progress_
-* _**Correlation between cores (may help with preventing leftovers?)**_
-* _**Correlation of core with full cluster**_
-* **Realign clusters to core**
+#### Correlation
 * Handling of extremely large families (cross-correlation in parallel, smarter clustering?? use stack? subfamilies? kernelized least squares hashing?)
 
 #### Tables
@@ -38,7 +36,6 @@
 
 # Known Bugs
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes
-* `getData()`: Error handling when encountering a gap or no data in waveserver/IRIS so script completes instead of just choking
 * `backfill.py`: Complains about updating previd when no new events are found in the time chunk
 * `rtable.attrs.ptime` really should be an actual time rather than samples relative to start of next data chunk
 
@@ -50,3 +47,7 @@
 * Orphan expiration
 * Store last ID and trigger time in header to pick up where last run left off
 * Write control program that can be run as a cron job
+* Error handling when encountering a gap or no data in waveserver/IRIS so script completes instead of just choking
+* Correlation between cores to combine similar families
+* Option to re-correlate all events (`deepClean()`)
+* Realign clusters to core for cleaner plotting and stacking
