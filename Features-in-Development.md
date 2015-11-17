@@ -4,7 +4,6 @@
 #### General
 * **Build out the wiki and document each script in detail** - _Alicia in progress (slowly)_
 * Script to print catalog times by cluster to output file or stdout
-* Have single.py grab data since previous trigger in case system crash misses a run?
 * Benchmark tests
 * Option to output error logs to file (for checking in on progress remotely)
 * Clean up print statements
@@ -37,7 +36,6 @@
 # Known Bugs
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes
 * `backfill.py`: Complains about updating previd when no new events are found in the time chunk
-* `rtable.attrs.ptime` really should be an actual time rather than samples relative to start of next data chunk
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
@@ -51,3 +49,5 @@
 * Correlation between cores to combine similar families
 * Option to re-correlate all events (`deepClean()`)
 * Realign clusters to core for cleaner plotting and stacking
+* `backfill.py` now can be run as cron job instead of `single.py`
+* `rtable.attrs.ptime` is now a time, can be used call `backfill.py` without a start time
