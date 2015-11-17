@@ -10,16 +10,17 @@ We seek to develop an automated system for detecting and cataloging repeating ea
 
 ## Installation
 REDPy currently has the following major package dependencies:  
-[numpy](http://www.numpy.org/) | [scipy](http://www.scipy.org/) | [matplotlib](http://www.matplotlib.org/) | [obspy](http://www.obspy.org/) | [pytables](http://www.pytables.org/)
+[numpy](http://www.numpy.org/) | [scipy](http://www.scipy.org/) | [matplotlib](http://www.matplotlib.org/) | [obspy](http://www.obspy.org/) | [pytables](http://www.pytables.org/) | [pandas](http://pandas.pydata.org/)
 
 All of these dependencies can be easily installed via [Anaconda](https://www.continuum.io/) on the command line:  
 `>> conda install -c obspy obspy`  
 `>> conda install pytables`
+`>> conda install pandas`
 
 ## Usage
 Once dependencies are installed and REDPy is downloaded, REDPy can be run out of the box with the following commands to test if the code is working on your computer:  
 `>> python initialize.py`  
-`>> python backfill.py 2004-09-22 -e 2004-09-24`  
+`>> python backfill.py -s 2004-09-22 -e 2004-09-24`  
 `>> python makeplots.py`
 
 This will download two days of data during the beginning of the 2004 eruption of Mount St. Helens, where several repeating earthquakes are sure to be found. Typing `-h` after each script will bring up a help usage with options. The script `single.py` is a specialized version of `backfill.py` that can (_in theory_) be run as a cron job.
