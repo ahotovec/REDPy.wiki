@@ -34,7 +34,7 @@
 * Interactive plotting to further investigate a single cluster
 
 # Known Bugs
-* `makeOrderedWaveformPlot()`: some lines look empty sometimes
+* `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
 * `backfill.py`: Complains about updating previd when no new events are found in the time chunk
 * `alignAll()`: Still not always aligning events
 
