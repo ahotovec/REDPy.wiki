@@ -36,7 +36,7 @@
 # Known Bugs
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
 * `backfill.py`: Complains about updating previd when no new events are found in the time chunk
-* `alignAll()`: Still not always aligning events
+* `alignAll()`: Still not aligning events correctly
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
@@ -52,3 +52,4 @@
 * Realign clusters to core for cleaner plotting and stacking
 * `backfill.py` now can be run as cron job instead of `single.py`
 * `rtable.attrs.ptime` is now a time, can be used call `backfill.py` without a start time
+* `backfill.py` now automatically creates plots
