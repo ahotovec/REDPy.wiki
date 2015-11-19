@@ -20,10 +20,9 @@ All of these dependencies can be easily installed via [Anaconda](https://www.con
 ## Usage
 Once dependencies are installed and REDPy is downloaded, REDPy can be run out of the box with the following commands to test if the code is working on your computer:  
 `>> python initialize.py`  
-`>> python backfill.py -s 2004-09-22 -e 2004-09-24`  
-`>> python makeplots.py`
+`>> python backfill.py -s 2004-09-22 -e 2004-09-24`
 
-This will download two days of data during the beginning of the 2004 eruption of Mount St. Helens, where several repeating earthquakes are sure to be found. Typing `-h` after each script will bring up a help usage with options. The script `single.py` is a specialized version of `backfill.py` that can (_in theory_) be run as a cron job.
+This will download two days of data during the beginning of the 2004 eruption of Mount St. Helens, where several repeating earthquakes are sure to be found. Typing `-h` after each script will bring up a help usage with options.
 
 REDPy is configured using a .cfg file. The default file is `settings.cfg`, but the `-c` flag can be used to specify a different .cfg file.
 
