@@ -29,7 +29,7 @@
 
 #### Plotting - _Kate in progress_
 * **Cluster stacks and clearer waveform plots**
-* **Occurrence Timeline (family number vs. time, color by correlation to core or amplitude)**
+* **Occurrence Timeline (family number vs. time, color by correlation to core or amplitude)** (started)
 * Use timing to produce stacks on multiple stations from a single station run
 * Interactive plotting to further investigate a single cluster
 
@@ -49,7 +49,8 @@
 * Error handling when encountering a gap or no data in waveserver/IRIS so script completes instead of just choking
 * Correlation between cores to combine similar families
 * Option to re-correlate all events (`deepClean()`)
-* Realign clusters to core for cleaner plotting and stacking
+* Realign clusters to core for slightly cleaner plotting and stacking, still a little buggy
 * `backfill.py` now can be run as cron job instead of `single.py`
 * `rtable.attrs.ptime` is now a time, can be used call `backfill.py` without a start time
-* `backfill.py` now automatically creates plots
+* `backfill.py` now automatically creates plots and saves them to an output folder by group name
+* Timeline/occurrence figure added: colored by (1-reachability),only showing families with 3+ members, ordered by start time (but as result, cluster number on y-axis does not correspond to database)
