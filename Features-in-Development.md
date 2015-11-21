@@ -11,12 +11,12 @@
 * Publish! (SRL or JStatSoft)
 
 #### Initial setup
-* Option to initially populate with nearby previously cataloged events (would also need to know to not count these twice) - _Alicia in progress_
 * Eventually make setup interactive, rather than config file? (or make building of config file interactive)
 
 #### Triggering
 * Removing outright bad triggers (e.g., spikes, calibration pulses), set aside borderline cases: kurtosis complete in time and frequency domains, lots of bad triggers still getting through
 * Try peak matching for faster initial correlation and alignment when trigger is late?
+* Check to ensure a duplicate does not already exist - _Alicia in progress_
 
 #### Correlation
 * Handling of extremely large families (cross-correlation in parallel, smarter clustering?? use stack? subfamilies? kernelized least squares hashing?)
@@ -37,6 +37,7 @@
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
 * `backfill.py`: Complains about updating previd when no new events are found in the time chunk
 * `alignAll()`: Still not aligning events correctly
+* Code running slow, may be a dependency issue - _Alicia in progress_
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
@@ -54,3 +55,4 @@
 * `rtable.attrs.ptime` is now a time, can be used call `backfill.py` without a start time
 * `backfill.py` now automatically creates plots and saves them to an output folder by group name
 * Timeline/occurrence figure added: colored by (1-reachability),only showing families with 3+ members, ordered by start time (but as result, cluster number on y-axis does not correspond to database)
+* Option to initially populate with nearby previously cataloged events
