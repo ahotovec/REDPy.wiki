@@ -35,9 +35,7 @@
 
 # Known Bugs
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
-* `backfill.py`: Complains about updating previd when no new events are found in the time chunk
 * `alignAll()`: Still not aligning events correctly
-* Code running slow, may be a dependency issue - _Alicia in progress_
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
@@ -56,3 +54,5 @@
 * `backfill.py` now automatically creates plots and saves them to an output folder by group name
 * Timeline/occurrence figure added: colored by (1-reachability),only showing families with 3+ members, ordered by start time (but as result, cluster number on y-axis does not correspond to database)
 * Option to initially populate with nearby previously cataloged events
+* Found issue with numpy 1.10 causing code to run SUPER slow, updated dependencies
+* `backfill.py` no longer complains about updating previd
