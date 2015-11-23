@@ -23,7 +23,7 @@ The table can populated by two scripts: `catfill.py` and `backfill.py`.
 
 Typing `-h` after each script will bring up a help usage with options.
 
-Images generated are output to a folder with the same name as the 'group name' in the configuration file.
+Images and HTML files generated are output to a folder with the same name as the 'group name' in the configuration file.
 
 # Additional Examples
 
