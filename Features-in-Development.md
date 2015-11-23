@@ -16,7 +16,6 @@
 #### Triggering
 * Removing outright bad triggers (e.g., spikes, calibration pulses), set aside borderline cases: kurtosis complete in time and frequency domains, lots of bad triggers still getting through
 * Try peak matching for faster initial correlation and alignment when trigger is late?
-* Check to ensure a duplicate does not already exist - _Alicia in progress_
 
 #### Correlation
 * Handling of extremely large families (cross-correlation in parallel, smarter clustering?? use stack? subfamilies? kernelized least squares hashing?)
@@ -56,3 +55,4 @@
 * Option to initially populate with nearby previously cataloged events
 * Found issue with numpy 1.10 causing code to run SUPER slow, updated dependencies
 * `backfill.py` no longer complains about updating previd
+* Check to ensure a duplicate does not already exist
