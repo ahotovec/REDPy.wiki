@@ -36,7 +36,6 @@
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
 * `alignAll()`: Still not aligning events correctly
 * `mergeFamilies()`: numexpr complains with large (N?) families, line 319
-* `trigger()`: amax sometimes throwing ValueError
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
@@ -58,3 +57,4 @@
 * Found issue with numpy 1.10 causing code to run SUPER slow, updated dependencies
 * `backfill.py` no longer complains about updating previd
 * Check to ensure a duplicate does not already exist
+* Fixed `trigger()` amax sometimes throwing ValueError for very small triggers when `on_off[n,0] == on_off[n,1]`
