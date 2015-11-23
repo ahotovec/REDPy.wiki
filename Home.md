@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/ahotovec/REDPyAlpha/master/img/logo.png" width=600 alt="REDPy Logo" />
+
 ## Motivation
 Monitoring earthquakes is a challenge because signals from hundreds of seismograms record up to several hundred samples a second. Automatic event detection is required, yet important signals are too buried in noise and variable in character to identify with simple schemes. We aim to systematically mine the numerous events that are near-repetitions.
 
