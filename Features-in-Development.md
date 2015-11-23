@@ -35,6 +35,7 @@
 # Known Bugs
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
 * `alignAll()`: Still not aligning events correctly
+* `mergeFamilies()`: numexpr complains with large (N?) families, line 319
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
