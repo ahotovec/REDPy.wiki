@@ -26,11 +26,12 @@
 #### OPTICS / Clustering
 * Clustering optimization (IncOPTICS? also cleaning up that code in general)
 
-#### Plotting - _Kate in progress_
-* **Cluster stacks and clearer waveform plots**
-* **Occurrence Timeline (family number vs. time, color by correlation to core or amplitude)** (started)
+#### Plotting
+* Cluster stacks and clearer waveform plots
 * Use timing to produce stacks on multiple stations from a single station run
 * Interactive plotting to further investigate a single cluster
+* Improve interactive occurrence timeline (family number vs. time, color by correlation to core or amplitude)
+* Test out bokeh plots instead of mpld3?
 
 # Known Bugs
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
@@ -58,3 +59,4 @@
 * `backfill.py` no longer complains about updating previd
 * Check to ensure a duplicate does not already exist
 * Fixed `trigger()` amax sometimes throwing ValueError for very small triggers when `on_off[n,0] == on_off[n,1]`
+* mpld3 HTML output added for interacting with timeline and cores
