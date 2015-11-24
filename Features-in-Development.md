@@ -3,7 +3,6 @@
 
 #### General
 * **Build out the wiki and document each script in detail** - _Alicia in progress (slowly)_
-* Script to print catalog times by cluster to output file or stdout
 * Benchmark tests
 * Option to output error logs to file (for checking in on progress remotely)
 * Clean up print statements
@@ -26,12 +25,13 @@
 #### OPTICS / Clustering
 * Clustering optimization (IncOPTICS? also cleaning up that code in general)
 
-#### Plotting
+#### Plotting and Output
+* Print catalog times by cluster to output file or stdout
 * Cluster stacks and clearer waveform plots
 * Use timing to produce stacks on multiple stations from a single station run
 * Interactive plotting to further investigate a single cluster
-* Improve interactive occurrence timeline (family number vs. time, color by correlation to core or amplitude)
-* Test out bokeh plots instead of mpld3?
+* Improve interactive occurrence timeline - _Alicia in progress: experimenting with Bokeh_
+* Build landing page
 
 # Known Bugs
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
