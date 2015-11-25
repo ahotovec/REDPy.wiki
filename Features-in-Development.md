@@ -2,7 +2,7 @@
 (**High priority** and/or _Should be easy_)
 
 #### General
-* **Build out the wiki and document each script in detail** - _Alicia in progress (slowly)_
+* **Build out the wiki and document how the code works**
 * Benchmark tests
 * Option to output error logs to file (for checking in on progress remotely)
 * Clean up print statements
@@ -20,17 +20,16 @@
 * Handling of extremely large families (cross-correlation in parallel, smarter clustering?? use stack? subfamilies? kernelized least squares hashing?)
 
 #### Tables
-* _Option for manual removal of clusters or correlated noise_
+* Script for manual removal of clusters or correlated noise
 
 #### OPTICS / Clustering
 * Clustering optimization (IncOPTICS? also cleaning up that code in general)
 
 #### Plotting and Output
+* Build HTML pages to land on when clicking on a cluster in `timelineBokeh.html`
 * Print catalog times by cluster to output file or stdout
 * Cluster stacks and clearer waveform plots
 * Use timing to produce stacks on multiple stations from a single station run
-* Interactive plotting to further investigate a single cluster
-* Improve interactive occurrence timeline - _Alicia in progress: experimenting with Bokeh_
 * Build landing page
 
 # Known Bugs
@@ -60,3 +59,4 @@
 * Check to ensure a duplicate does not already exist
 * Fixed `trigger()` amax sometimes throwing ValueError for very small triggers when `on_off[n,0] == on_off[n,1]`
 * mpld3 HTML output added for interacting with timeline and cores
+* Improved interactive occurrence timeline with Bokeh
