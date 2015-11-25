@@ -38,6 +38,14 @@ Download continuous data starting from a week before the swarm started and up to
 Keep the table up to date by rerunning `backfill.py` periodically to keep it up to the current time:  
 `>> python backfill.py -v -c lapine.cfg`
 
+# Browsing Output
+
+_IN DEVELOPMENT_
+
+The primary output is `timelineBokeh.html` in the `opt.groupName` folder. It is an occurrence plot with time on the x-axis, time-ordered cluster on the y-axis, and colored dots by log10(amplitude) within the family to help visualize when the largest events occurred (smallest are light yellow, largest are dark red). Hovering over a family will display the true cluster number and an image of the 'core' waveform, which should be representative of the family. Clicking (tapping) on the family will open a new window that currently just displays the image of the core. Eventually, I envision another HTML page that will contain more detailed information/plots about the family/cluster, as well as a catalog.
+
+The `opt.groupName` folder also currently contains placeholder images of waveform plots and correlation matrices that will likely become incorporated into the detailed HTML pages for each cluster.
+
 # Notes
 
 I have not yet tested `backfill.py` as a true cron job yet...
