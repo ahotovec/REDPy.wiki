@@ -40,11 +40,7 @@ Keep the table up to date by rerunning `backfill.py` periodically to keep it up 
 
 # Browsing Output
 
-_IN DEVELOPMENT_
-
-The primary output is `timelineBokeh.html` in the `opt.groupName` folder. It is an occurrence plot with time on the x-axis, time-ordered cluster on the y-axis, and colored dots by log10(amplitude) within the family to help visualize when the largest events occurred (smallest are light yellow, largest are dark red). Hovering over a family will display the true cluster number and an image of the 'core' waveform, which should be representative of the family. Clicking (tapping) on the family will open a new window that currently just displays the image of the core. Eventually, I envision another HTML page that will contain more detailed information/plots about the family/cluster, as well as a catalog.
-
-The `opt.groupName` folder also currently contains placeholder images of waveform plots and correlation matrices that will likely become incorporated into the detailed HTML pages for each cluster.
+The primary output is `timelineBokeh.html` in the `opt.groupName` folder. It is an occurrence plot with time on the x-axis, time-ordered cluster on the y-axis, and colored dots by log10(amplitude) within the family to help visualize when the largest events occurred (smallest are light yellow, largest are dark red). Hovering over a family will display the true cluster number and an image of the 'core' waveform, which should be representative of the family. Clicking (tapping) on the family will open a new window that displays more details about the family, including a catalog of trigger times at the bottom. The main image in this file shows the aligned waveforms and correlation matrix as ordered by OPTICS, followed by a timeline of event sizes.
 
 # Notes
 
