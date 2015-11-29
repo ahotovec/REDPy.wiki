@@ -26,7 +26,6 @@
 * Clustering optimization (IncOPTICS? also cleaning up that code in general)
 
 #### Plotting and Output
-* Build HTML pages to land on when clicking on a cluster in `timelineBokeh.html`
 * Print catalog times by cluster to output file or stdout
 * Cluster stacks and clearer waveform plots
 * Use timing to produce stacks on multiple stations from a single station run
@@ -60,3 +59,4 @@
 * Fixed `trigger()` amax sometimes throwing ValueError for very small triggers when `on_off[n,0] == on_off[n,1]`
 * mpld3 HTML output added for interacting with timeline and cores
 * Improved interactive occurrence timeline with Bokeh
+* Build HTML pages to land on when clicking on a cluster in `timelineBokeh.html`
