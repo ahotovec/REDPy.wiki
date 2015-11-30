@@ -21,6 +21,8 @@ The table can populated by two scripts: `catfill.py` and `backfill.py`.
 
 `backfill.py` fills the table using continuous data between a given start and end date, if provided. If no dates are provided, it will attempt to fill up to the current date and assumes a starting time based on whether or not data exist in the table. If data exist, it will pick up from the time of the last trigger in the table; if data do not exist, it will download only the last nsec seconds (defined in configuration file). `backfill.py` is designed to be run approximately every few minutes or hourly as a cron job.
 
+`removeFamily.py` allows the user to manually remove one or more families from the 'repeater' table. The 'core' of that cluster is kept in a separate table, and correlated with all new triggers. If a match is found, it is immediately removed, effectively preventing the cluster from reappearing. It's an imperfect way of removing correlated noise and other noise triggers that get through the algorithm that attempts to remove them automatically.
+
 Typing `-h` after each script will bring up a help usage with options.
 
 Images and HTML files generated are output to a folder with the same name as the 'group name' in the configuration file.
@@ -40,7 +42,7 @@ Keep the table up to date by rerunning `backfill.py` periodically to keep it up 
 
 # Browsing Output
 
-The primary output is `timelineBokeh.html` in the `opt.groupName` folder. It is an occurrence plot with time on the x-axis, time-ordered cluster on the y-axis, and colored dots by log10(amplitude) within the family to help visualize when the largest events occurred (smallest are light yellow, largest are dark red). Hovering over a family will display the true cluster number and an image of the 'core' waveform, which should be representative of the family. Clicking (tapping) on the family will open a new window that displays more details about the family, including a catalog of trigger times at the bottom. The main image in this file shows the aligned waveforms and correlation matrix as ordered by OPTICS, followed by a timeline of event sizes and spacing.
+The primary output is `timelineBokeh.html` in the `opt.groupName` folder. It is an occurrence plot with time on the x-axis, time-ordered cluster on the y-axis, and colored dots by log10(amplitude) within the family to help visualize when the largest events occurred (smallest are light yellow, largest are dark red). Hovering over a family will display the true cluster number and an image of the 'core' waveform, which should be representative of the family. Clicking (tapping) on the family will open a new window that displays more details about the family, including a catalog of trigger times at the bottom. The main image in this file shows the aligned waveforms and correlation matrix as ordered by OPTICS, followed by timelines of event sizes and spacing.
 
 # Notes
 
