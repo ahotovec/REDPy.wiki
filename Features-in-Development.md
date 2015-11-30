@@ -4,6 +4,7 @@
 #### General
 * **Build out the wiki and document how the code works**
 * Benchmark tests
+* Try to find breaking point (when does it take longer than X minutes to process X minutes of data?)
 * Option to output error logs to file (for checking in on progress remotely)
 * Clean up print statements
 * Multiple station handling
@@ -20,7 +21,6 @@
 * Handling of extremely large families (cross-correlation in parallel, smarter clustering?? use stack? subfamilies? kernelized least squares hashing?)
 
 #### Tables
-* Script for manual removal of clusters or correlated noise
 
 #### OPTICS / Clustering
 * Clustering optimization (IncOPTICS? also cleaning up that code in general)
@@ -60,3 +60,4 @@
 * mpld3 HTML output added for interacting with timeline and cores
 * Improved interactive occurrence timeline with Bokeh
 * Build HTML pages to land on when clicking on a cluster in `timelineBokeh.html`
+* Script for manual removal of clusters or correlated noise
