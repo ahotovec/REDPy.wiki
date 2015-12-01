@@ -30,11 +30,12 @@
 * Cluster stacks and clearer waveform plots
 * Use timing to produce stacks on multiple stations from a single station run
 * Build landing page
+* Streamline making plots for large numbers of families (don't rewrite stuff _every_ time)
 
 # Known Bugs
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
-* `alignAll()`: Still not aligning events correctly
-* `mergeFamilies()`: numexpr complains with large (N?) families, line 319
+* `alignAll()`: _Still_ not aligning events correctly
+* `mergeFamilies()`: numexpr complains with large (N?) families, line 319; also buggy for other reasons
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
@@ -51,13 +52,13 @@
 * `backfill.py` now can be run as cron job instead of `single.py`
 * `rtable.attrs.ptime` is now a time, can be used call `backfill.py` without a start time
 * `backfill.py` now automatically creates plots and saves them to an output folder by group name
-* Timeline/occurrence figure added: colored by (1-reachability),only showing families with 3+ members, ordered by start time (but as result, cluster number on y-axis does not correspond to database)
+* Timeline/occurrence figure added: colored by (1-reachability), only showing families with 3+ members, ordered by start time (but as result, cluster number on y-axis does not correspond to database)
 * Option to initially populate with nearby previously cataloged events
 * Found issue with numpy 1.10 causing code to run SUPER slow, updated dependencies
 * `backfill.py` no longer complains about updating previd
 * Check to ensure a duplicate does not already exist
 * Fixed `trigger()` amax sometimes throwing ValueError for very small triggers when `on_off[n,0] == on_off[n,1]`
-* mpld3 HTML output added for interacting with timeline and cores
+* mpld3 HTML output added for interacting with timeline and cores (removed, using Bokeh instead)
 * Improved interactive occurrence timeline with Bokeh
 * Build HTML pages to land on when clicking on a cluster in `timelineBokeh.html`
 * Script for manual removal of clusters or correlated noise
