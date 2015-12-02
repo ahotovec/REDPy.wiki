@@ -31,6 +31,7 @@
 * Use timing to produce stacks on multiple stations from a single station run
 * Build landing page
 * Streamline making plots for large numbers of families (don't rewrite stuff _every_ time)
+* Incorporate visualization of saved FFT for frequency content analysis
 
 # Known Bugs
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
