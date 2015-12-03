@@ -1,9 +1,11 @@
 # Out of the Box
 
 Once dependencies are installed and REDPy is downloaded, REDPy can be run out of the box with the following commands to test if the code is working on your computer (you may append `-v` to any of these scripts for additional verbosity):  
-`>> python initialize.py`  
-`>> python catfill.py mshcat.csv`  
-`>> python backfill.py -s 2004-09-15 -e 2004-09-24`
+```
+>> python initialize.py
+>> python catfill.py mshcat.csv
+>> python backfill.py -s 2004-09-15 -e 2004-09-24
+```
 
 This will load a catalog of located earthquakes contained in `mshcat.csv` from the PNSN catalog within 5 km of the summit of Mount St. Helens between 2004-09-15 and 2004-09-24, then continues using continuous data from the same dates. It uses the default settings in `settings.cfg` to download data from station HSR-EHZ-UW at [IRIS](http://www.iris.edu/). The dates correspond to the beginning of the 2004 eruption of Mount St. Helens, where several repeating earthquakes are sure to be found.
 
@@ -32,17 +34,22 @@ Images and HTML files generated are output to a folder with the same name as the
 I'm currently also testing the scripts with a swarm of earthquakes that cropped up to the southeast of La Pine, OR. `lapine.cfg` is the configuration file I am using.
 
 Set up the table:  
-`>> python initialize.py -v -c lapine.cfg`
+```
+>> python initialize.py -v -c lapine.cfg
+```
 
 Download continuous data starting from a week before the swarm started and up to a week after to start with:  
-`>> python backfill.py -v -c lapine.cfg -s 2015-10-15 -e 2015-10-29`
+```
+>> python backfill.py -v -c lapine.cfg -s 2015-10-15 -e 2015-10-29
+```
 
 Keep the table up to date by rerunning `backfill.py` periodically to keep it up to the current time:  
-`>> python backfill.py -v -c lapine.cfg`
-
+```
+>> python backfill.py -v -c lapine.cfg
+```
 # Browsing Output
 
-The primary output is `timelineBokeh.html` in the `opt.groupName` folder. It is an occurrence plot with time on the x-axis, time-ordered cluster on the y-axis, and colored dots by log10(amplitude) within the family to help visualize when the largest events occurred (smallest are light yellow, largest are dark red). Hovering over a family will display the true cluster number and an image of the 'core' waveform, which should be representative of the family. Clicking (tapping) on the family will open a new window that displays more details about the family, including a catalog of trigger times at the bottom. The main image in this file shows the aligned waveforms and correlation matrix as ordered by OPTICS, followed by timelines of event sizes and spacing.
+The primary output is `timeline.html` in the `opt.groupName` folder. It is an occurrence plot with time on the x-axis, time-ordered cluster on the y-axis, and colored dots by log10(amplitude) within the family to help visualize when the largest events occurred (smallest are light yellow, largest are dark red). Hovering over a family will display the true cluster number and an image of the 'core' waveform, which should be representative of the family. Clicking (tapping) on the family will open a new window that displays more details about the family, including a catalog of trigger times at the bottom. The main image in this file shows the aligned waveforms and correlation matrix as ordered by OPTICS, followed by timelines of event sizes and spacing.
 
 # Notes
 
