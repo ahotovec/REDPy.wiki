@@ -36,7 +36,6 @@
 
 # Known Bugs
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
-* `alignAll()`: _Still_ not aligning events correctly
 * `mergeFamilies()`: numexpr complains with large (N?) families, line 319; also buggy for other reasons
 
 # Recently Implemented
@@ -64,3 +63,4 @@
 * Improved interactive occurrence timeline with Bokeh
 * Build HTML pages to land on when clicking on a cluster in `timelineBokeh.html`
 * Script for manual removal of clusters or correlated noise
+* Finally fixed alignment issue!
