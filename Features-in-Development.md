@@ -31,8 +31,7 @@
 * Cluster stacks and clearer waveform plots
 * Use timing to produce stacks on multiple stations from a single station run
 * Build landing page
-* Streamline making plots for large numbers of families (don't rewrite stuff _every_ time)
-* Incorporate visualization of saved FFT for frequency content analysis
+* Incorporate visualization of saved FFT for frequency content analysis?
 
 # Known Bugs
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
@@ -64,3 +63,6 @@
 * Build HTML pages to land on when clicking on a cluster in `timelineBokeh.html`
 * Script for manual removal of clusters or correlated noise
 * Finally fixed alignment issue!
+* Streamline making plots for large numbers of families (don't rewrite stuff _every_ time)
+* Fixed HUGE performance bottleneck in using get_where_list()
+* Added GUI for family removal
