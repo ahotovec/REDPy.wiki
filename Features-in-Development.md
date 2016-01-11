@@ -26,7 +26,6 @@
 * Clustering optimization (IncOPTICS? also cleaning up that code in general)
 
 #### Plotting and Output
-* Print catalog times by cluster to output file or stdout
 * Cluster stacks and clearer waveform plots
 * Use timing to produce stacks on multiple stations from a single station run
 * Build landing page
@@ -67,3 +66,4 @@
 * Fixed HUGE performance bottleneck in using get_where_list()
 * Added GUI for family removal
 * Added coincidence triggering with multiple stations
+* Print catalog times by cluster to output file
