@@ -8,6 +8,6 @@ If two or more earthquakes occur in the same location and the same source, they 
 We seek to develop an automated system for detecting and cataloging repeating earthquakes at any subset of seismic stations, which could be used in near real-time for monitoring or on archived data for research. 
 
 ## Development
-This code is still under major development and not ready for release.
+This code is still under major development and not ready for a fully functional release.
 
 Please contact Alicia Hotovec-Ellis (University of Washington) to be notified on release of this package. Persons interested in collaborating to enhance the functionality of the code are also welcome to contact Alicia.
