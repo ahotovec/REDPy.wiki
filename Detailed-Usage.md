@@ -7,7 +7,7 @@ Once dependencies are installed and REDPy is downloaded, REDPy can be run out of
 >> python backfill.py -s 2004-09-15 -e 2004-09-24
 ```
 
-This will load a catalog of located earthquakes contained in `mshcat.csv` from the PNSN catalog within 5 km of the summit of Mount St. Helens between 2004-09-15 and 2004-09-24, then continues using continuous data from the same dates. It uses the default settings in `settings.cfg` to download data from station HSR-EHZ-UW at [IRIS](http://www.iris.edu/). The dates correspond to the beginning of the 2004 eruption of Mount St. Helens, where several repeating earthquakes are sure to be found.
+This will load a catalog of located earthquakes contained in `mshcat.csv` from the PNSN catalog within 5 km of the summit of Mount St. Helens between 2004-09-15 and 2004-09-24, then continues using continuous data from the same dates. It uses the default settings in `settings.cfg` to download data from station HSR-EHZ-UW at [IRIS](http://www.iris.edu/). The dates correspond to the beginning of the 2004 eruption of Mount St. Helens, where several repeating earthquakes are sure to be found. It takes advantage of the optional coincidence trigger algorithm, and requires triggers on two out of the three stations HSR, SHW, and YEL to reduce noise triggers.
 
 # Setup
 
@@ -23,7 +23,7 @@ The table can populated by two scripts: `catfill.py` and `backfill.py`.
 
 `backfill.py` fills the table using continuous data between a given start and end date, if provided. If no dates are provided, it will attempt to fill up to the current date and assumes a starting time based on whether or not data exist in the table. If data exist, it will pick up from the time of the last trigger in the table; if data do not exist, it will download only the last nsec seconds (defined in configuration file). `backfill.py` is designed to be run approximately every few minutes or hourly as a cron job.
 
-`removeFamily.py` allows the user to manually remove one or more families from the 'repeater' table. The 'core' of that cluster is kept in a separate table, and correlated with all new triggers. If a match is found, it is immediately removed, effectively preventing the cluster from reappearing. It's an imperfect way of removing correlated noise and other noise triggers that get through the algorithm that attempts to remove them automatically.
+`removeFamily.py` allows the user to manually remove one or more families from the 'repeater' table. The 'core' of that cluster is kept in a separate table, and correlated with all new triggers. If a match is found, it is immediately removed, effectively preventing the cluster from reappearing. It's an imperfect way of removing correlated noise and other noise triggers that get through the algorithm that attempts to remove them automatically. `removeFamilyGUI.py` allows the user to choose families to remove in a pop-up window with images of the 'core' waveforms.
 
 Typing `-h` after each script will bring up a help usage with options.
 
