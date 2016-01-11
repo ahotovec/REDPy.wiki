@@ -7,7 +7,7 @@
 * Try to find breaking point (when does it take longer than X minutes to process X minutes of data?)
 * Option to output error logs to file (for checking in on progress remotely)
 * Clean up print statements
-* Multiple station handling - Wes has logic written in MATLAB
+* Multiple station correlation (Wes has logic in MATLAB)
 * Publish! (SRL or JStatSoft)
 
 #### Initial setup
@@ -16,7 +16,6 @@
 #### Triggering
 * Removing outright bad triggers (e.g., spikes, calibration pulses), set aside borderline cases: kurtosis complete in time and frequency domains, lots of bad triggers still getting through
 * Try peak matching for faster initial correlation and alignment when trigger is late?
-* Option for coincidence triggering w/ multiple stations
 
 #### Correlation
 * Handling of extremely large families (cross-correlation in parallel, smarter clustering?? use stack? subfamilies? kernelized least squares hashing?)
@@ -36,6 +35,7 @@
 # Known Bugs
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
 * `mergeFamilies()`: numexpr complains with large (N?) families, line 319; also buggy for other reasons
+* Ian found an edge case with his data that needs better error handling; looking into it...
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
@@ -66,3 +66,4 @@
 * Streamline making plots for large numbers of families (don't rewrite stuff _every_ time)
 * Fixed HUGE performance bottleneck in using get_where_list()
 * Added GUI for family removal
+* Added coincidence triggering with multiple stations
