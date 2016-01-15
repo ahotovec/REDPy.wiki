@@ -2,7 +2,7 @@
 1. Data are downloaded and run through an STA/LTA triggering algorithm, filtered for obviously bad triggers (moved to [jtable](#deleted-and-junk-tables) for testing if considered 'junk')
 2. Each trigger is cross-correlated with any manually deleted events in [dtable](#deleted-and-junk-tables).
 3. If it correlates, it's thrown out. If it doesn't, is cross-correlated with any events in [otable](#orphan-table).
-4. If it correlates, it grabs any orphans it correlated with. If it doesn't, is cross-correlated with 'core' events in [rtable](#repeater-table). The 'core' is a representative waveform for each family.
+4. If it correlates, it grabs any orphans it correlated with. If it doesn't, is cross-correlated with 'core' events in [rtable](#repeater-table). The 'core' is a representative waveform for each family. Family information is also stored in [ftable](#families-table).
 5. If it correlates with any cores (at just below the threshold), it is further cross-correlated with the rest of the events in the family for each core matched/nearly matched. Any cross-correlations above the threshold are written to [ctable](#correlation-table), and the trigger and any orphans it brought with are written to [rtable](#repeater-table) as long as it correlates above the threshold for at least one other event. If it did not correlate with any events in [rtable](#repeater-table) but brought orphans with it, they are all appended to [rtable](#repeater-table) as a new family. New families initiate [clustering with OPTICS](#clustering-with-optics).
 6. If it does not correlate with any cores or orphans, the trigger is appended to [otable](#orphan-table) as an orphan and assigned an expiration date.
 7. Repeat for all triggers.
@@ -49,7 +49,7 @@ The columns contained in the repeater table are as follows (with type):
 * `plotClust`: ID of flat cluster ordered by time (integer)
 * `lastClust`: ID of flat cluster when last plotted (integer)
 
-The repeater table also contains some header information with some of the important settings from the `*.cfg` file, and some shortcuts for what the previous ID number used was, when the latest trigger was, and the rows that contain cores.
+The repeater table also contains some header information with some of the important settings from the `*.cfg` file.
 
 ### Correlation Table ###
 The [ctable](#correlation-table) contains all of the cross-correlation values between pairs of triggers. Pairs are only written to this table if the cross-correlation value is above the correlation threshold.
@@ -60,6 +60,17 @@ The columns are simply:
 * `ccc`: cross-correlation coefficient between those two events (float)
 
 Additionally, id1 > id2.
+
+### Families Table ###
+The [ftable](#families-table) contains shortcut information for the plotting number (family/cluster number but ordered by time of the first event in each) and the members of each family.
+
+The columns are simply:
+* `pnum`: unique ID number for clusters ordered by time for plotting (integer)
+* `members`: rows in rtable that contain members of the family as string (string)
+
+The members column is a string so that it can be of completely arbitrary length. Well, not completely arbitrary. The itemsize set here (1000000) is a guess at how big the string might get for really large families. One hopes to never encounter a family this big... (100000+ members?)
+
+The header also contains a shortcut to the rows of all the cores (ftable.attrs.cores).
 
 ### Deleted and Junk Tables ###
 There are currently two other tables ([dtable](#deleted-and-junk-tables) for deleted events, and [jtable](#deleted-and-junk-tables) for junk events). The [dtable](#deleted-and-junk-tables) is identical to [otable](#orphan-table) except without the expiration column. The [jtable](#deleted-and-junk-tables) is a test table for holding bad triggers, and will probably be removed upon release.
