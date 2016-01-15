@@ -1,9 +1,9 @@
 ## Basic Logic ##
 1. Data are downloaded and run through an STA/LTA triggering algorithm, filtered for obviously bad triggers (moved to [jtable](#deleted-and-junk-tables) for testing if considered 'junk')
-2. Each trigger is cross-correlated with any manually deleted events in [dtable](#deleted-and-junk-tables).
-3. If it correlates, it's thrown out. If it doesn't, is cross-correlated with any events in [otable](#orphan-table).
-4. If it correlates, it grabs any orphans it correlated with. If it doesn't, is cross-correlated with 'core' events in [rtable](#repeater-table). The 'core' is a representative waveform for each family. Family information is also stored in [ftable](#families-table).
-5. If it correlates with any cores (at just below the threshold), it is further cross-correlated with the rest of the events in the family for each core matched/nearly matched. Any cross-correlations above the threshold are written to [ctable](#correlation-table), and the trigger and any orphans it brought with are written to [rtable](#repeater-table) as long as it correlates above the threshold for at least one other event. If it did not correlate with any events in [rtable](#repeater-table) but brought orphans with it, they are all appended to [rtable](#repeater-table) as a new family. New families initiate [clustering with OPTICS](#clustering-with-optics).
+2. Each trigger is [cross-correlated](#note-on-cross-correlation) with any manually deleted events in [dtable](#deleted-and-junk-tables).
+3. If it correlates, it's thrown out. If it doesn't, is [cross-correlated](#note-on-cross-correlation) with any events in [otable](#orphan-table).
+4. If it correlates, it grabs any orphans it correlated with. If it doesn't, is [cross-correlated](#note-on-cross-correlation) with 'core' events in [rtable](#repeater-table). The 'core' is a representative waveform for each family. Family information is also stored in [ftable](#families-table).
+5. If it correlates with any cores (at just below the threshold), it is further [cross-correlated](#note-on-cross-correlation) with the rest of the events in the family for each core matched/nearly matched. Any [cross-correlations](#note-on-cross-correlation) above the threshold are written to [ctable](#correlation-table), and the trigger and any orphans it brought with are written to [rtable](#repeater-table) as long as it correlates above the threshold for at least one other event. If it did not correlate with any events in [rtable](#repeater-table) but brought orphans with it, they are all appended to [rtable](#repeater-table) as a new family. New families initiate [clustering with OPTICS](#clustering-with-optics).
 6. If it does not correlate with any cores or orphans, the trigger is appended to [otable](#orphan-table) as an orphan and assigned an expiration date.
 7. Repeat for all triggers.
 8. Remove 'expired' orphans from [otable](#orphan-table).
@@ -52,7 +52,7 @@ The columns contained in the repeater table are as follows (with type):
 The repeater table also contains some header information with some of the important settings from the `*.cfg` file.
 
 ### Correlation Table ###
-The [ctable](#correlation-table) contains all of the cross-correlation values between pairs of triggers. Pairs are only written to this table if the cross-correlation value is above the correlation threshold.
+The [ctable](#correlation-table) contains all of the [cross-correlation](#note-on-cross-correlation) values between pairs of triggers. Pairs are only written to this table if the [cross-correlation](#note-on-cross-correlation) value is above the correlation threshold.
 
 The columns are simply:
 * `id1`: unique ID number for the first event (integer)
@@ -76,6 +76,9 @@ The header also contains a shortcut to the rows of all the cores (ftable.attrs.c
 There are currently two other tables ([dtable](#deleted-and-junk-tables) for deleted events, and [jtable](#deleted-and-junk-tables) for junk events). The [dtable](#deleted-and-junk-tables) is identical to [otable](#orphan-table) except without the expiration column. The [jtable](#deleted-and-junk-tables) is a test table for holding bad triggers, and will probably be removed upon release.
 
 ## Clustering with OPTICS ##
-[OPTICS](https://en.wikipedia.org/wiki/OPTICS_algorithm) is an acronym for '**O**rdering **P**oints **t**o **I**dentify the **C**lustering **S**tructure,' and is a density-based clustering algorithm. Points/events are ordered such that the closest events are nearest each other in the ordering, and distance is defined by cross-correlation coefficient. The distance matrix can be incomplete and still find clusters. A cluster contains all events that correlate with at least one other event in the cluster above the correlation threshold, rather than requiring that all events correlate with each other above the threshold. This allows for more related events to be grouped together into one cluster. Additionally, clusters can combine if a new event correlates with an event in two or more clusters.
+[OPTICS](https://en.wikipedia.org/wiki/OPTICS_algorithm) is an acronym for '**O**rdering **P**oints **t**o **I**dentify the **C**lustering **S**tructure,' and is a density-based clustering algorithm. Points/events are ordered such that the closest events are nearest each other in the ordering, and distance is defined by [cross-correlation](#note-on-cross-correlation) coefficient. The distance matrix can be incomplete and still find clusters. A cluster contains all events that correlate with at least one other event in the cluster above the correlation threshold, rather than requiring that all events correlate with each other above the threshold. This allows for more related events to be grouped together into one cluster. Additionally, clusters can combine if a new event correlates with an event in two or more clusters.
 
 After clustering is completed, another function attempts to align events in the cluster so they line up nicely for plotting and to have consistent correlation windows.
+
+## Note on Cross-Correlation ##
+I'm _currently_ not doing anything fancy with the [cross-correlation](#note-on-cross-correlation) step. It is done in a window around the trigger (10% before, 90% after) with a set window length (of some 2^N samples usually). Take the FFT of both triggers, multiply one by the conjugate of the other, take the IFFT of that, and the value is the resulting maximum after some scaling so that auto-correlation is 1. See the function `redpy.correlation.xcorr1x1()` for the exact code.
