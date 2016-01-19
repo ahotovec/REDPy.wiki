@@ -24,6 +24,7 @@
 
 #### OPTICS / Clustering
 * Clustering optimization (IncOPTICS? also cleaning up that code in general)
+* Line 139 in `optics.py set_reach_dist(): return sorted(zip(...))` does not scale!
 
 #### Plotting and Output
 * Cluster stacks and clearer waveform plots
@@ -37,7 +38,7 @@
 * Ian found an edge case with his data that needs better error handling; looking into it...
 * GIF rendering not consistently at 100 dpi? Affects GUI rendering!
 * GUI doesn't always scroll to end for large number of families?
-* Memory limitations in plotting large families
+* Memory limitations in plotting large families (5000+ members)
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
