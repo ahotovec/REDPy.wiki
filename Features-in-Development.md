@@ -35,8 +35,7 @@
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
 * `mergeFamilies()`: numexpr complains with large (N?) families, line 319; also buggy for other reasons
 * Ian found an edge case with his data that needs better error handling; looking into it...
-* GIF rendering not consistently 100 dpi?
-* Plotting renders incorrectly when a leftover exists after running OPTICS...
+* GIF rendering not consistently at 100 dpi? Affects GUI rendering!
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
@@ -69,3 +68,4 @@
 * Added GUI for family removal
 * Added coincidence triggering with multiple stations
 * Print catalog times by cluster to output file
+* Leftovers removed immediately prior to plotting
