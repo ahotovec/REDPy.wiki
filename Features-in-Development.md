@@ -37,6 +37,7 @@
 * Ian found an edge case with his data that needs better error handling; looking into it...
 * GIF rendering not consistently at 100 dpi? Affects GUI rendering!
 * GUI doesn't always scroll to end for large number of families?
+* Memory limitations in plotting large families
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
