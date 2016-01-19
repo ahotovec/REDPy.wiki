@@ -71,3 +71,4 @@
 * Added coincidence triggering with multiple stations
 * Print catalog times by cluster to output file
 * Leftovers removed immediately prior to plotting
+* Edited default settings
