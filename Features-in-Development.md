@@ -2,7 +2,6 @@
 (**High priority** and/or _Should be easy_)
 
 #### General
-* **Build out the wiki and document how the code works**
 * Benchmark tests
 * Try to find breaking point (when does it take longer than X minutes to process X minutes of data?)
 * Option to output error logs to file (for checking in on progress remotely)
@@ -68,6 +67,7 @@
 * Added GUI for family removal
 * Added coincidence triggering with multiple stations
 * Print catalog times by cluster to output file
+* Short documentation written in Wiki
 * Leftovers removed immediately prior to plotting
 * Edited default settings
 * Added manual workarounds to GUI not plotting all families (runs out at 255 rows)
