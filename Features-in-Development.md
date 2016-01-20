@@ -31,6 +31,8 @@
 * Use timing to produce stacks on multiple stations from a single station run
 * Build landing page
 * Incorporate visualization of saved FFT for frequency content analysis?
+* Plot of number of repeaters/clusters vs. time
+* Recent timeline (only show what's been active in last N days)
 
 # Known Bugs
 * `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
