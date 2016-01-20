@@ -24,7 +24,6 @@
 
 #### OPTICS / Clustering
 * Clustering optimization (IncOPTICS? also cleaning up that code in general)
-* Line 139 in `optics.py set_reach_dist(): return sorted(zip(...))` does not scale!
 
 #### Plotting and Output
 * Cluster stacks and clearer waveform plots
@@ -35,12 +34,9 @@
 * Recent timeline (only show what's been active in last N days)
 
 # Known Bugs
-* `makeOrderedWaveformPlot()`: some lines look empty sometimes, think this may actually be a triggering issue on data gaps
-* `mergeFamilies()`: numexpr complains with large (N?) families, line 319; also buggy for other reasons
-* Ian found an edge case with his data that needs better error handling; looking into it...
+* `mergeFamilies()`: numexpr complains with large (N?) families, line 319; also buggy for other reasons - not in use
 * GIF rendering not consistently at 100 dpi? Affects GUI rendering!
-* GUI doesn't always scroll to end for large number of families?
-* Memory limitations in plotting large families (5000+ members)
+* Memory limitations in plotting large families (5000+ members; need to allocate utcatalog)
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
@@ -75,3 +71,5 @@
 * Print catalog times by cluster to output file
 * Leftovers removed immediately prior to plotting
 * Edited default settings
+* Added manual workarounds to GUI not plotting all families (runs out at 255 rows)
+* Fixed bottleneck in OPTICS on line 139 (was using python's sorted and zip, can replicate WAY faster with numpy)
