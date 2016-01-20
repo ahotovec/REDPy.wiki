@@ -36,7 +36,6 @@
 # Known Bugs
 * `mergeFamilies()`: numexpr complains with large (N?) families, line 319; also buggy for other reasons - not in use
 * GIF rendering not consistently at 100 dpi? Affects GUI rendering!
-* Memory limitations in plotting large families (5000+ members; need to allocate utcatalog)
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
@@ -73,3 +72,4 @@
 * Edited default settings
 * Added manual workarounds to GUI not plotting all families (runs out at 255 rows)
 * Fixed bottleneck in OPTICS on line 139 (was using python's sorted and zip, can replicate WAY faster with numpy)
+* Removed catalog from html files, was super slow for large numbers of events
