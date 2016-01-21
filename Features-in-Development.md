@@ -22,6 +22,7 @@
 #### Tables
 
 #### OPTICS / Clustering
+* Find bottlenecks in `alignAll()`
 * Clustering optimization (IncOPTICS? also cleaning up that code in general)
 
 #### Plotting and Output
@@ -73,3 +74,4 @@
 * Added manual workarounds to GUI not plotting all families (runs out at 255 rows)
 * Fixed bottleneck in OPTICS on line 139 (was using python's sorted and zip, can replicate WAY faster with numpy)
 * Removed catalog from html files, was super slow for large numbers of events
+* Fixed bottleneck in creation of full C matrix
