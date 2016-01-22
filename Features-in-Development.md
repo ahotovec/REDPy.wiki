@@ -22,7 +22,6 @@
 #### Tables
 
 #### OPTICS / Clustering
-* Find bottlenecks in `alignAll()`
 * Clustering optimization (IncOPTICS? also cleaning up that code in general)
 
 #### Plotting and Output
@@ -34,7 +33,6 @@
 * Recent timeline (only show what's been active in last N days)
 
 # Known Bugs
-* `mergeFamilies()`: numexpr complains with large (N?) families, line 319; also buggy for other reasons - not in use
 * GIF rendering not consistently at 100 dpi? Affects GUI rendering!
 
 # Recently Implemented
@@ -52,7 +50,7 @@
 * `backfill.py` now can be run as cron job instead of `single.py`
 * `rtable.attrs.ptime` is now a time, can be used call `backfill.py` without a start time
 * `backfill.py` now automatically creates plots and saves them to an output folder by group name
-* Timeline/occurrence figure added: colored by (1-reachability), only showing families with 3+ members, ordered by start time (but as result, cluster number on y-axis does not correspond to database)
+* Timeline/occurrence figure added: only showing families with X+ members, ordered by start time (but as result, cluster number on y-axis does not correspond to database)
 * Option to initially populate with nearby previously cataloged events
 * Found issue with numpy 1.10 causing code to run SUPER slow, updated dependencies
 * `backfill.py` no longer complains about updating previd
@@ -75,3 +73,4 @@
 * Fixed bottleneck in OPTICS on line 139 (was using python's sorted and zip, can replicate WAY faster with numpy)
 * Removed catalog from html files, was super slow for large numbers of events
 * Fixed bottleneck in creation of full C matrix
+* Fixed bottleneck in finding alternate event to align to in `alignAll()`
