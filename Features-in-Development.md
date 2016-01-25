@@ -23,6 +23,7 @@
 
 #### OPTICS / Clustering
 * Clustering optimization (IncOPTICS? also cleaning up that code in general)
+* Alignment optimization
 
 #### Plotting and Output
 * Cluster stacks and clearer waveform plots
@@ -74,3 +75,4 @@
 * Removed catalog from html files, was super slow for large numbers of events
 * Fixed bottleneck in creation of full C matrix
 * Fixed bottleneck in finding alternate event to align to in `alignAll()`
+* A few more small performance fixes in clustering
