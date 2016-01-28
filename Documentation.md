@@ -3,7 +3,7 @@
 2. Each trigger is [cross-correlated](#note-on-cross-correlation) with any manually deleted events in [dtable](#deleted-and-junk-tables).
 3. If it correlates, it's thrown out. If it doesn't, is [cross-correlated](#note-on-cross-correlation) with any events in [otable](#orphan-table).
 4. If it correlates, it grabs any orphans it correlated with. If it doesn't, is [cross-correlated](#note-on-cross-correlation) with 'core' events in [rtable](#repeater-table). The 'core' is a representative waveform for each family. Family information is also stored in [ftable](#families-table).
-5. If it correlates with any cores (at just below the threshold), it is further [cross-correlated](#note-on-cross-correlation) with the rest of the events in the family for each core matched/nearly matched. Any [cross-correlations](#note-on-cross-correlation) above the threshold are written to [ctable](#correlation-table), and the trigger and any orphans it brought with are written to [rtable](#repeater-table) as long as it correlates above the threshold for at least one other event. If it did not correlate with any events in [rtable](#repeater-table) but brought orphans with it, they are all appended to [rtable](#repeater-table) as a new family. New families initiate [clustering with OPTICS](#clustering-with-optics).
+5. If it correlates with any cores (at just below the final threshold), it is further [cross-correlated](#note-on-cross-correlation) with the rest of the events in the family for each core matched/nearly matched. Any [cross-correlations](#note-on-cross-correlation) above the threshold are written to [ctable](#correlation-table), and the trigger and any orphans it brought with are written to [rtable](#repeater-table) as long as it correlates above the threshold for at least one other event. If it did not correlate with any events in [rtable](#repeater-table) but brought orphans with it, they are all appended to [rtable](#repeater-table) as a new family. New families initiate [clustering with OPTICS](#clustering-with-optics).
 6. If it does not correlate with any cores or orphans, the trigger is appended to [otable](#orphan-table) as an orphan and assigned an expiration date.
 7. Repeat for all triggers.
 8. Remove 'expired' orphans from [otable](#orphan-table).
@@ -41,8 +41,6 @@ The columns contained in the repeater table are as follows (with type):
 * `windowFFT`: Fourier transform of window (complex ndarray)
 * `windowAmp`: amplitude in first half of window (float)
 * `order`: Order in the cluster ordering (integer)
-* `reachability`: Reachability in the cluster ordering (float)
-* `coreDistance`: Core distance in the cluster ordering (float)
 * `clusterNumber`: ID of flat cluster (integer)
 * `isCore`: 1 if core, else 0 (integer)
 * `alignedTo`: ID of event this one is aligned to (integer)
@@ -59,7 +57,7 @@ The columns are simply:
 * `id2`: unique ID number for the second event (integer)
 * `ccc`: cross-correlation coefficient between those two events (float)
 
-Additionally, id1 > id2.
+Additionally, `id1` > `id2`.
 
 ### Families Table ###
 The [ftable](#families-table) contains shortcut information for the plotting number (family/cluster number but ordered by time of the first event in each) and the members of each family.
@@ -70,7 +68,7 @@ The columns are simply:
 
 The members column is a string so that it can be of completely arbitrary length. Well, not completely arbitrary. The itemsize set here (1000000) is a guess at how big the string might get for really large families. One hopes to never encounter a family this big... (100000+ members?)
 
-The header also contains a shortcut to the rows of all the cores (ftable.attrs.cores).
+The header also contains a shortcut to the rows of all the cores (`ftable.attrs.cores`), as well as cores from the previous clustering (`ftable.attrs.prevcores`).
 
 ### Deleted and Junk Tables ###
 There are currently two other tables ([dtable](#deleted-and-junk-tables) for deleted events, and [jtable](#deleted-and-junk-tables) for junk events). The [dtable](#deleted-and-junk-tables) is identical to [otable](#orphan-table) except without the expiration column. The [jtable](#deleted-and-junk-tables) is a test table for holding bad triggers, and will probably be removed upon release.
