@@ -76,3 +76,5 @@
 * Fixed bottleneck in creation of full C matrix
 * Fixed bottleneck in finding alternate event to align to in `alignAll()`
 * A few more small performance fixes in clustering
+* Found source of 'leftovers' and fixed it
+* Now checks to make sure cores that correlate well have distances in ctable
