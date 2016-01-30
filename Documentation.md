@@ -42,7 +42,6 @@ The columns contained in the repeater table are as follows (with type):
 * `windowAmp`: amplitude in first half of window (float)
 * `order`: Order in the cluster ordering (integer)
 * `clusterNumber`: ID of flat cluster ordered by time (integer)
-* `isCore`: 1 if core, else 0 (integer)
 * `alignedTo`: ID of event this one is aligned to (integer)
 * `lastClust`: ID of flat cluster when last plotted (integer)
 
