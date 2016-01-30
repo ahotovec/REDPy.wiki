@@ -41,10 +41,9 @@ The columns contained in the repeater table are as follows (with type):
 * `windowFFT`: Fourier transform of window (complex ndarray)
 * `windowAmp`: amplitude in first half of window (float)
 * `order`: Order in the cluster ordering (integer)
-* `clusterNumber`: ID of flat cluster (integer)
+* `clusterNumber`: ID of flat cluster ordered by time (integer)
 * `isCore`: 1 if core, else 0 (integer)
 * `alignedTo`: ID of event this one is aligned to (integer)
-* `plotClust`: ID of flat cluster ordered by time (integer)
 * `lastClust`: ID of flat cluster when last plotted (integer)
 
 The repeater table also contains some header information with some of the important settings from the `*.cfg` file.
@@ -63,7 +62,7 @@ Additionally, `id1` > `id2`.
 The [ftable](#families-table) contains shortcut information for the plotting number (family/cluster number but ordered by time of the first event in each) and the members of each family.
 
 The columns are simply:
-* `pnum`: unique ID number for clusters ordered by time for plotting (integer)
+* `pnum`: unique ID number for clusters by order (integer)
 * `members`: rows in rtable that contain members of the family as string (string)
 
 The members column is a string so that it can be of completely arbitrary length. Well, not completely arbitrary. The itemsize set here (1000000) is a guess at how big the string might get for really large families. One hopes to never encounter a family this big... (100000+ members?)
