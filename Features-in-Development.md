@@ -30,7 +30,6 @@
 * Use timing to produce stacks on multiple stations from a single station run
 * Build landing page
 * Incorporate visualization of saved FFT for frequency content analysis?
-* Plot of number of repeaters/clusters vs. time
 * Recent timeline (only show what's been active in last N days)
 
 # Known Bugs
@@ -78,3 +77,4 @@
 * A few more small performance fixes in clustering
 * Found source of 'leftovers' and fixed it
 * Now checks to make sure cores that correlate well have distances in ctable
+* Plot of number of repeaters/clusters vs. time
