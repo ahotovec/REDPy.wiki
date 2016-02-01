@@ -5,7 +5,6 @@
 * Benchmark tests
 * Try to find breaking point (when does it take longer than X minutes to process X minutes of data?)
 * Option to output error logs to file (for checking in on progress remotely)
-* Clean up print statements
 * Multiple station correlation (Wes has logic in MATLAB)
 * Publish! (SRL or JStatSoft)
 
@@ -23,14 +22,12 @@
 
 #### OPTICS / Clustering
 * Clustering optimization (IncOPTICS? also cleaning up that code in general)
-* Alignment optimization
 
 #### Plotting and Output
 * Cluster stacks and clearer waveform plots
 * Use timing to produce stacks on multiple stations from a single station run
 * Build landing page
 * Incorporate visualization of saved FFT for frequency content analysis?
-* Recent timeline (only show what's been active in last N days)
 
 # Known Bugs
 * GIF rendering not consistently at 100 dpi? Affects GUI rendering!
@@ -76,5 +73,7 @@
 * Fixed bottleneck in finding alternate event to align to in `alignAll()`
 * A few more small performance fixes in clustering
 * Found source of 'leftovers' and fixed it
+* Alignment optimization
 * Now checks to make sure cores that correlate well have distances in ctable
 * Plot of number of repeaters/clusters vs. time
+* Recent timeline (only show what's been active in last N days)
