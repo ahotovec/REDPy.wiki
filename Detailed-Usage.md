@@ -51,7 +51,9 @@ Keep the table up to date by rerunning `backfill.py` periodically to keep it up 
 
 The primary output is `timeline.html` in the `opt.groupName` folder. It is an occurrence plot with time on the x-axis, time-ordered cluster on the y-axis, and colored dots by log10(amplitude) within the family to help visualize when the largest events occurred (smallest are light yellow, largest are dark red). Hovering over a family will display the true cluster number and an image of the 'core' waveform, which should be representative of the family. Clicking (tapping) on the family will open a new window that displays more details about the family, including a catalog of trigger times at the bottom. The main image in this file shows the aligned waveforms and correlation matrix as ordered by OPTICS, followed by timelines of event sizes and spacing.
 
-The occurrence plot also has a subplot above it showing the active number of families and repeaters each hour, including those that are not visible in the occurrence plot (when the minimum number of members in a family is below the `opt.minplot` threshold).
+The occurrence plot also has a subplot above it showing the active number of families and repeaters each `opt.dybin` days, including those that are not visible in the occurrence plot (when the minimum number of members in a family is below the `opt.minplot` threshold).
+
+A 'recent' version of these plots shows the last `opt.recplot` days in `timeline_recent.html`, usually with finer bins, set in `opt.hrbin`.
 
 # Notes
 
