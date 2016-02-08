@@ -29,7 +29,7 @@ The columns contained in the orphan table are as follows (with type):
 * `expires`: UTC time of when orphan should no longer be considered (string)
 
 ### Repeater Table ###
-The [rtable](#repeater-table) contains rows corresponding to triggers that correlate above the correlation threshold with at least one other row in the table. The columns are mostly similar to [otable](#orphan-table), but with additional columns related to clustering and plotting.
+The [rtable](#repeater-table) contains rows corresponding to triggers that correlate above the correlation threshold with at least one other row in the table. The columns are mostly similar to [otable](#orphan-table).
 
 The columns contained in the repeater table are as follows (with type):
 * `id`: unique ID number for the event (integer)
@@ -55,7 +55,7 @@ The columns are simply:
 Additionally, `id1` > `id2`.
 
 ### Families Table ###
-The [ftable](#families-table) contains shortcut information for the plotting number (family/cluster number but ordered by time of the first event in each) and the members of each family.
+The [ftable](#families-table) contains shortcut information for the members of each family and whether the family needs to be plotted.
 
 The columns are simply:
 * `members`: rows in rtable that contain members of the family as an ordered string (string)
