@@ -21,7 +21,7 @@
 #### Tables
 
 #### OPTICS / Clustering
-* Clustering optimization (IncOPTICS? also cleaning up that code in general)
+* **Clustering optimization** (IncOPTICS? also cleaning up that code in general)
 
 #### Plotting and Output
 * Cluster stacks and clearer waveform plots
@@ -77,3 +77,4 @@
 * Now checks to make sure cores that correlate well have distances in ctable
 * Plot of number of repeaters/clusters vs. time
 * Recent timeline (only show what's been active in last N days)
+* Cleaned up organization
