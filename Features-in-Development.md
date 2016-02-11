@@ -31,6 +31,7 @@
 
 # Known Bugs
 * GIF rendering not consistently at 100 dpi? Affects GUI rendering!
+* MPL chokes on plotting very large families (runs out of memory?)
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
