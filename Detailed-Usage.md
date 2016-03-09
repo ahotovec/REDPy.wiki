@@ -7,7 +7,7 @@ Once dependencies are installed and REDPy is downloaded, REDPy can be run out of
 >> python backfill.py -s 2004-09-15 -e 2004-09-24
 ```
 
-This will load a catalog of located earthquakes contained in `mshcat.csv` from the PNSN catalog within 5 km of the summit of Mount St. Helens between 2004-09-15 and 2004-09-24, then continues using continuous data from the same dates. It uses the default settings in `settings.cfg` to download data from station HSR-EHZ-UW at [IRIS](http://www.iris.edu/). The dates correspond to the beginning of the 2004 eruption of Mount St. Helens, where several repeating earthquakes are sure to be found. It takes advantage of the optional coincidence trigger algorithm, and requires triggers on two out of the three stations HSR, SHW, and YEL to reduce noise triggers.
+This will load a catalog of located earthquakes contained in `mshcat.csv` from the PNSN catalog within 5 km of the summit of Mount St. Helens between 2004-09-15 and 2004-09-24, then continues using continuous data from the same dates. It uses the default settings in `settings.cfg` to download data from 8 nearby stations at [IRIS](http://www.iris.edu/). The dates correspond to the beginning of the 2004 eruption of Mount St. Helens, where several repeating earthquakes are sure to be found. It requires a threshold cross-correlation coefficient above 0.7 on 4 or more stations to be considered a repeater.
 
 # Setup
 
@@ -31,7 +31,7 @@ Images and HTML files generated are output to a folder with the same name as the
 
 # Additional Examples
 
-I'm currently also testing the scripts with a swarm of earthquakes that cropped up to the southeast of La Pine, OR. `lapine.cfg` is the configuration file I am using.
+I'm currently also testing the scripts with a swarm of earthquakes that cropped up to the southeast of La Pine, OR. `lapine.cfg` is the configuration file I am using. It uses a single station for correlation and triggering, thus running faster... but also with more noise getting through.
 
 Set up the table:  
 ```
@@ -43,7 +43,7 @@ Download continuous data starting from a week before the swarm started and up to
 >> python backfill.py -v -c lapine.cfg -s 2015-10-15 -e 2015-10-29
 ```
 
-Keep the table up to date by rerunning `backfill.py` periodically to keep it up to the current time:  
+You can keep the table up to date by rerunning `backfill.py` periodically to keep it up to the current time without the `-s` or `-e` flags:  
 ```
 >> python backfill.py -v -c lapine.cfg
 ```
@@ -59,4 +59,4 @@ A 'recent' version of these plots shows the last `opt.recplot` days in `timeline
 
 I have not yet tested `backfill.py` as a true cron job yet...
 
-The file size of the table can grow quite quickly because waveform data are saved for cross-correlation and plotting with a decent amount of padding. The 'out of the box' example takes up ~45MB for a relatively meager amount of repeaters (~300). Be sure you have plenty of space and memory to work with!
+The file size of the table can grow quite quickly because waveform data are saved for cross-correlation and plotting with a decent amount of padding for each station downloaded. The 'out of the box' example takes up ~200MB for a relatively meager amount of repeaters (~200). Be sure you have plenty of space and memory to work with! Also, the more stations you download, the longer it will take to run! The full 8-station default run takes ~45-50 minutes, whereas a single-station run takes ~6.
