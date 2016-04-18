@@ -1,37 +1,19 @@
 # The To-Do List
-(**High priority** and/or _Should be easy_)
 
 #### General
 * Benchmark tests
-* Try to find breaking point (when does it take longer than X minutes to process X minutes of data?)
-* Option to output error logs to file (for checking in on progress remotely)
-* Multiple station correlation (Wes has logic in MATLAB)
+* Optimize code for running on long periods of time? (reduce some of the reading overhead)
 * Publish! (SRL or JStatSoft)
 
 #### Initial setup
 * Eventually make setup interactive, rather than config file? (or make building of config file interactive)
 
 #### Triggering
-* Removing outright bad triggers (e.g., spikes, calibration pulses), set aside borderline cases: kurtosis complete in time and frequency domains, lots of bad triggers still getting through
-* Try peak matching for faster initial correlation and alignment when trigger is late?
-
-#### Correlation
-* Handling of extremely large families (cross-correlation in parallel, smarter clustering?? use stack? subfamilies? kernelized least squares hashing?)
-
-#### Tables
-
-#### OPTICS / Clustering
-* **Clustering optimization** (IncOPTICS? also cleaning up that code in general)
-
-#### Plotting and Output
-* Cluster stacks and clearer waveform plots
-* Use timing to produce stacks on multiple stations from a single station run
-* Build landing page
-* Incorporate visualization of saved FFT for frequency content analysis?
+* Some bad triggers still getting through (artifacts from data gaps especially)
 
 # Known Bugs
 * GIF rendering not consistently at 100 dpi? Affects GUI rendering!
-* MPL chokes on plotting very large families (runs out of memory?)
+* MPL sometimes throws error on plotting very large families (runs out of memory?), but usually creates images after pause
 
 # Recently Implemented
 * Support for different sampling rates (was originally hard-coded to 100 Hz)
@@ -79,3 +61,5 @@
 * Plot of number of repeaters/clusters vs. time
 * Recent timeline (only show what's been active in last N days)
 * Cleaned up organization
+* Added multiple station cross-correlation
+* Optimized clustering to run less often
