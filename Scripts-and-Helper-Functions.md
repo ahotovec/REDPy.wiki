@@ -1,24 +1,24 @@
-#Primary Scripts#
+# Primary Scripts #
 
-##initialize.py##
+### initialize.py ###
 
-##catfill.py##
+### catfill.py ###
 
-##backfill.py##
+### backfill.py ###
 
 
-#Helper Scripts#
+# Helper Scripts #
 
-##forcePlot.py##
+### forcePlot.py ###
 
-##createReport.py##
+### createReport.py ###
 
-##compareCatalog.py##
+### compareCatalog.py ###
 
-##removeFamily.py and removeFamilyGUI.py##
+### removeFamily.py and removeFamilyGUI.py ###
 
-##extendTable.py##
+### extendTable.py ###
 
-##plotJunk.py##
+### plotJunk.py ###
 
-##clearJunk.py##
+### clearJunk.py ###
