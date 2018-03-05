@@ -49,11 +49,11 @@ You can keep the table up to date by rerunning `backfill.py` periodically to kee
 ```
 # Browsing Output
 
-The primary output is `overview.html` in the `opt.groupName` folder. The primary subplot is an occurrence plot with time on the x-axis, time-ordered cluster on the y-axis, and colored bars (by log10(events/hour)) within the family to help visualize when most of the events occurred (100+ events is light yellow, 1 event is dark red). Hovering over a family will display the true cluster number and an image of the 'core' waveform, which should be representative of the family. Clicking (tapping) on the family will open a new window that displays more details about the family, including a catalog of trigger times at the bottom. The main image in this file shows the stacked (red) and core (black) waveforms on each station (single station runs will show all waveforms instead), frequency spectra, and timelines of event sizes and temporal spacing.
+The primary output is `overview.html` in the `groupName` folder. The primary subplot is an occurrence plot with time on the x-axis, time-ordered cluster on the y-axis, and colored bars (by log10(events/hour)) within the family to help visualize when most of the events occurred (100+ events is light yellow, 1 event is dark red). Hovering over a family will display the true cluster number and an image of the 'core' waveform, which should be representative of the family. Clicking (tapping) on the family will open a new window that displays more details about the family, including a catalog of trigger times at the bottom. The main image in this file shows the stacked (red) and core (black) waveforms on each station (single station runs will show all waveforms instead), frequency spectra, and timelines of event sizes and temporal spacing.
 
 Other plots in `overview.html` are histograms of repeaters and orphans with time, frequency index (measure of frequency content), and longevity (similar to occurrence, but y-axis is by how long families last).
 
-A 'recent' version of these plots shows the last `opt.recplot` days in `overview_recent.html`, usually with finer bins, set in `opt.hrbin`, and showing all families.
+A 'recent' version of these plots shows the last `recplot` days in `overview_recent.html`, usually with finer bins, set in `hrbin`, and showing all families.
 
 # Notes
 
