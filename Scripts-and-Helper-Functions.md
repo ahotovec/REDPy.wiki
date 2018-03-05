@@ -48,11 +48,11 @@ Run this script to clear the contents of the junk table, in case you wish to fre
 
 Edit the contents of your [crontab](https://en.wikipedia.org/wiki/Cron) and add a line similar to:
 
-`*/15 * * * * /bin/bash -l -c '/path/to/runMSH.sh'`
+`*/15 * * * * /bin/bash -l -c '/path/to/runREDPy.sh'`
 
-to run the script `runMSH.sh` every 15 minutes. Obviously, replace `/path/to/` with the actual path to the script (same below with the path to REDPy).
+to run the script `runREDPy.sh` every 15 minutes. Obviously, replace `/path/to/` with the actual path to the script (same below with the path to REDPy).
 
-Below are the contents of `runMSH.sh`:
+Below are the contents of `runREDPy.sh`:
 ```
 #!/bin/bash
 # Script for running REDPy as crontab
@@ -64,7 +64,7 @@ cd /path/to/REDPy
 source activate redpy
 
 # Run REDPy
-python backfill.py -v -c msh.cfg > msh/out.txt
+python backfill.py -v -c config.cfg > example/out.txt
 ```
 
-This will automatically update the run specified by `msh.cfg` every 15 minutes (including updating all of the outputs), and will write standard out to `msh/out.txt` with the usual stats for the run.
+This will automatically update the run specified by `config.cfg` every 15 minutes (including updating all of the outputs), and will write standard out to `example/out.txt` with the usual stats for the run. Change the paths and names of files to your use. If you have many instances (e.g., multiple volcanoes), you can either use multiple shell scripts and crontab lines or call python many times within a single shell script. If you have enough memory to handle multiple runs, go for the multiple scripts option. Otherwise, use a single script to run them in serial.
