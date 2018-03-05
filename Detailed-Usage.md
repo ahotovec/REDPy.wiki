@@ -25,7 +25,7 @@ The table can populated by two scripts: `catfill.py` and `backfill.py`.
 
 `removeFamily.py` allows the user to manually remove one or more families from the 'repeater' table. The 'core' of that cluster is kept in a separate table, and correlated with all new triggers. If a match is found, it is immediately removed, effectively preventing the cluster from reappearing. It's an imperfect way of removing correlated noise and other noise triggers that get through the algorithm that attempts to remove them automatically. `removeFamilyGUI.py` allows the user to choose families to remove in a pop-up window with images of the 'core' waveforms.
 
-Typing `-h` after each script will bring up a help usage with options. For descriptions of all included scripts, see [Scripts and Helper Functions](../Scripts-and-Helper-Functions).
+Typing `-h` after each script will bring up a help usage with options. For descriptions of all included scripts, see [Scripts and Helper Functions](./Scripts-and-Helper-Functions).
 
 Images and HTML files generated are output to a folder with the same name as the `groupName` in the configuration file.
 
