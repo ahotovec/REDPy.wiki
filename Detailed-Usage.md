@@ -57,6 +57,6 @@ A 'recent' version of these plots shows the last `opt.recplot` days in `overview
 
 # Notes
 
-I have tested `backfill.py` as a cron job, and hourly seems to work well to prevent running overlapping jobs.
+I have tested `backfill.py` as a [cron job](./Scripts-and-Helper-Functions#example-shell-script-for-cron-job), and every 10-15 minutes seems to work well to prevent running overlapping jobs.
 
-The file size of the table can grow quite quickly because waveform data are saved for cross-correlation and plotting with a decent amount of padding for each station downloaded. The 'out of the box' example takes up ~120MB for a relatively meager amount of repeaters (~100). Be sure you have plenty of space and memory to work with! Also, the more stations you download, the longer it will take to run! The full 8-station default run takes ~30 minutes, whereas a single-station run takes ~6.
+The file size of the table can grow quite quickly because waveform data are saved for cross-correlation and plotting with a decent amount of padding for each station downloaded. The 'out of the box' example takes up ~120MB for a relatively meager amount of repeaters (~100). Be sure you have plenty of space and memory to work with! Also, the more stations you download, the longer it will take to run! The full 8-station default run takes ~30 minutes, whereas a single-station run over the same period of time takes ~6.
