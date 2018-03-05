@@ -10,7 +10,7 @@
 9. Repeat for next data chunk.
 10. Write outputs (including plots)
 
-See ['Scripts and Helper Functions'](../Scripts-and-Helper-Functions) for descriptions of additional interactive functionality.
+See [Scripts and Helper Functions](./Scripts-and-Helper-Functions) for descriptions of additional interactive functionality.
 
 ## Saving to File: PyTables ##
 [PyTables](http://www.pytables.org/) is a framework for handling and storing large amounts of hierarchical data. Think of it like a database where all the information for REDPy is stored on the disk. Each `*.h5` file contains tables with different information. For example, each row in the [otable](#orphan-table) or [rtable](#repeater-table) corresponds to an individual event, and each column describes that event. One of the nice things about PyTables is the ability to store numpy arrays into cells, allowing us to easily store waveforms and Fourier transforms to save computation time. Be aware that the file size of a table can easily reach several GBs (for example, the table for all detected repeaters from 2009-2018 at Mount St. Helens is ~4GB, and Rainier is ~12GB).
