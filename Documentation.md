@@ -1,4 +1,7 @@
 ## Basic Logic ##
+
+<img src="https://raw.githubusercontent.com/ahotovec/REDPy/master/img/flowchart.png" width=600 alt="Basic logic flow for REDPy" />
+
 1. Data are downloaded and run through a sensitive STA/LTA triggering algorithm, then filtered for obviously bad triggers (moved to [jtable](#deleted-and-junk-tables) for testing if considered either as noise or a possible teleseism)
 2. Each trigger is [cross-correlated](#note-on-cross-correlation) with any manually deleted events in [dtable](#deleted-and-junk-tables).
 3. If it correlates, it's thrown out. If it doesn't, it is then [cross-correlated](#note-on-cross-correlation) with any events in [otable](#orphan-table).
