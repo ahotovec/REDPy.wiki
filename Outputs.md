@@ -24,6 +24,7 @@ REDPy/
         orphancatalog.txt
         overview_recent.html
         overview.html
+        swarm.csv
 ```
 
 ## Bokeh Plots ##
@@ -57,6 +58,8 @@ Below is the page for Cluster 1 from the suggested default run:
 
 `dailycounts.txt`: Tabulated daily 'histogram' of occurrence of each cluster.
 
+`junk.txt`: If [plotJunk.py](./Scripts-and-Helper-Functions#plotjunkpy) was run, dates of all triggers and associated type code.
+
 `orphancatalog.txt`: Dates of current orphans.
 
-`junk.txt`: If [plotJunk.py](./Scripts-and-Helper-Functions#plotjunkpy) was run, dates of all triggers and associated type code.
+`swarm.csv`: This file can be read by [Swarm](https://volcanoes.usgs.gov/software/swarm/download.shtml) v2.8.5+ using the tagging feature to annotate the interactive helicorders. It marks each repeating event with a label that has the `groupName` and the cluster it belongs to (so for the default run, family 1 would be labeled as 'default1'). The station listed is the one referenced by `printsta` in the configuration, and can be changed using global find/replace in a text editor to change which station or channel the tags will appear on. Finally, colors can be chosen for clusters of interest by adding lines to the `EventClassifications.config` file in the Swarm folder. For example, adding the line: `default1, #ffff00` changes the appearance of members of the `default1` family to be yellow to stand out against the default red-orange of the rest of the catalog.
